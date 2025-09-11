@@ -1,2 +1,111 @@
-# realtime-emotion-recognition
-Real-time facial emotion recognition system using CNN and MediaPipe. The model is trained on labeled emotion datasets to classify seven basic emotions (Angry, Disgust, Fear, Happy, Neutral, Sad, Surprise). It processes live video from a webcamera, detects faces, and overlays the predicted emotion directly on the stream.
+# Real-Time Emotion Recognition
+
+Реализация системы для распознавания эмоций в реальном времени на основе CNN + MediaPipe.
+
+---
+
+## Содержание
+
+- [Описание](#описание)  
+- [Особенности](#особенности)  
+- [Используемые данные](#используемые-данные)  
+- [Требования](#требования)  
+- [Установка](#установка)  
+- [Использование](#использование)  
+- [Результаты](#результаты)  
+- [Планы на будущее](#планы-на-будущее)  
+- [Лицензия](#лицензия)  
+
+---
+
+## Описание
+
+Этот проект реализует систему, которая в режиме реального времени захватывает видео с веб-камеры, обнаруживает на нём лицо (с помощью **MediaPipe**), применяет сверточную нейронную сеть (CNN) для классификации одной из семи базовых эмоций:
+
+- Angry  
+- Disgust  
+- Fear  
+- Happy  
+- Neutral  
+- Sad  
+- Surprise  
+
+После классификации эмоция отображается поверх видеопотока рядом с лицом.  
+
+---
+
+## Особенности
+
+- Детектирование лица в реальном времени  
+- Классификация 7 базовых эмоций  
+- Использование MediaPipe — для надёжного и быстрого обнаружения лица  
+- Отображение результата прямо на видео  
+
+---
+
+## Используемые данные
+
+Для обучения модели использовались данные из набора **Rating OpenCV Emotion Images** на Kaggle. :contentReference[oaicite:0]{index=0}  
+Описание набора:
+
+- изображения лиц, помеченные различными эмоциями  
+- хорошее разнообразие по выражениям, позам  
+- используется для обучения модели распознавания семи базовых эмоций  
+
+---
+
+## Требования
+
+Убедись, что у тебя установлены:
+
+- Python 3.x  
+- Библиотеки:  
+  - `opencv-python`  
+  - `mediapipe`  
+  - `pytorch`
+  - `numpy`  
+  - Другие зависимости (указать, если что-то ещё)  
+
+---
+
+## Установка
+
+1. Клонируйте репозиторий:
+
+```bash
+git clone https://github.com/LevOssadtchi-CV/realtime-emotion-recognition.git
+cd realtime-emotion-recognition
+```
+
+2. Установите зависимости:
+
+```bash
+pip install -r requirements.txt
+```
+
+
+3. Подготовьте модель (если она не сохранена):
+
+ ```bash
+ python baseline_train.py
+ ```
+
+Это запустит обучение CNN на выбранном датасете.
+
+---
+
+## Использование
+
+Запуск системы в режиме реального времени:
+
+```bash
+python test.py
+```
+
+После запуска:
+
+* откроется окно с видеопотоком с веб-камеры
+* система будет определять лицо и показывать над ним предсказанную эмоцию
+
+Для обучения использовался [этот датасет](https://www.kaggle.com/datasets/juniorbueno/rating-opencv-emotion-images "Rating OpenCV Emotion Images | Kaggle")
+
